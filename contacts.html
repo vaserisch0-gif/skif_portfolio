@@ -1,0 +1,312 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакты | Денис</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #0d0d0d;
+            color: #ffffff;
+            min-height: 100vh;
+            padding: 40px 20px;
+            letter-spacing: -0.01em;
+            overflow-x: hidden; /* Защита от горизонтального скролла при анимации */
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            gap: 40px;
+        }
+
+        .left-panel {
+            width: 300px;
+            flex-shrink: 0;
+            position: sticky;
+            top: 40px;
+            height: fit-content;
+        }
+
+        .nav-container {
+            background: #141414;
+            padding: 25px;
+            border-radius: 16px;
+            border: 1px solid #262626;
+        }
+
+        .main-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .nav-item {
+            color: #b3b3b3;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 600;
+            transition: color 0.2s ease, padding-left 0.2s ease;
+        }
+
+        .nav-item.active {
+            color: #00ffe6;
+        }
+
+        .nav-item:hover {
+            color: #00ffe6;
+            padding-left: 5px;
+        }
+
+        .right-panel {
+            flex-grow: 1;
+        }
+
+        /* Твой блок контактов с плавной анимацией расстилания */
+        .contacts-section {
+            background: #141414;
+            padding: 45px;
+            border-radius: 20px;
+            border: 1px solid #262626;
+            
+            /* Начальное состояние: приподнят и полупрозрачен */
+            opacity: 0;
+            transform: translateY(-40px);
+            animation: slideDownContacts 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            will-change: opacity, transform;
+        }
+
+        /* Сама анимация красивого выезда */
+        @keyframes slideDownContacts {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .contacts-section h1 {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: #ffffff;
+        }
+
+        .contacts-subtitle {
+            font-size: 14px;
+            color: #888888;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .contacts-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .contact-link {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 30px;
+            background: #1a1a1a;
+            border: 1px solid #262626;
+            border-radius: 14px;
+            text-decoration: none;
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        /* Твой сдвиг вправо при наведении */
+        .contact-link:hover {
+            transform: translateX(8px);
+            border-color: #00ffe6;
+            box-shadow: 0 0 20px rgba(0, 255, 230, 0.1);
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+.label-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .label-wrapper i {
+            font-size: 13px;
+            color: #00ffe6;
+            width: 16px;
+            text-align: center;
+        }
+
+        .contact-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: #888888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .contact-value {
+            font-size: 19px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .contact-arrow {
+            font-size: 22px;
+            color: #b3b3b3;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+
+        .contact-link:hover .contact-arrow {
+            color: #00ffe6;
+            transform: scale(1.2);
+        }
+
+        .contacts-footer {
+            margin-top: 40px;
+            font-size: 14px;
+            color: #b3b3b3;
+            line-height: 1.6;
+        }
+
+        .contacts-footer strong {
+            color: #00ffe6;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+                gap: 30px;
+            }
+            .left-panel {
+                width: 100%;
+                position: static;
+            }
+            .contacts-section {
+                padding: 30px 20px;
+            }
+            .contact-link {
+                padding: 18px 20px;
+            }
+            .contact-value {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <aside class="left-panel">
+            <div class="nav-container">
+                <nav class="main-nav">
+                    <a href="index.html" class="nav-item">Главная</a>
+                    <a href="price.html" class="nav-item">Прайс</a>
+                    <a href="reviews.html" class="nav-item">Отзывы</a>
+                    <a href="contacts.html" class="nav-item active">Контакты</a>
+                </nav>
+            </div>
+        </aside>
+
+        <main class="right-panel">
+            <section class="contacts-section">
+                <h1>Связаться со мной</h1>
+                <div class="contacts-subtitle">Обсудить съёмку, забронировать дату или задать вопрос<br>(кнопки кликабельны)</div>
+                
+                <div class="contacts-grid">
+                    
+                    <a href="tel:89172032663" class="contact-link">
+                        <div class="contact-info">
+                            <div class="label-wrapper">
+                                <i class="fa-solid fa-phone"></i>
+                                <span class="contact-label">Телефон</span>
+                            </div>
+                            <span class="contact-value">8 (917) 203-26-63</span>
+                        </div>
+                        <div class="contact-arrow">→</div>
+                    </a>
+
+                    <a href="https://t.me/windy_smirnov" target="_blank" class="contact-link">
+                        <div class="contact-info">
+                            <div class="label-wrapper">
+                                <i class="fa-brands fa-telegram"></i>
+                                <span class="contact-label">Telegram</span>
+                            </div>
+                            <span class="contact-value">@windy_smirnov</span>
+                        </div>
+                        <div class="contact-arrow">→</div>
+                    </a>
+
+                    <a href="https://vk.com/windy_smirnov" target="_blank" class="contact-link">
+                        <div class="contact-info">
+                            <div class="label-wrapper">
+                                <i class="fa-brands fa-vk"></i>
+<span class="contact-label">ВКонтакте</span>
+                            </div>
+                            <span class="contact-value">vk.com/windy_smirnov</span>
+                        </div>
+                        <div class="contact-arrow">→</div>
+                    </a>
+
+                    <a href="https://max.ru/u/f9LHodD0cOIBXeV68kU5ZfrBqQctxsZx_Dwa0TUQ7ii_FxEzmYC6Xup0lqI" target="_blank" class="contact-link">
+                        <div class="contact-info">
+                            <div class="label-wrapper">
+                                <i class="fa-regular fa-comment-dots"></i>
+                                <span class="contact-label">MAX</span>
+                            </div>
+                            <span class="contact-value">Денис</span>
+                        </div>
+                        <div class="contact-arrow">→</div>
+                    </a>
+
+                    <a href="https://instagram.com/windy_smirnov" target="_blank" class="contact-link">
+                        <div class="contact-info">
+                            <div class="label-wrapper">
+                                <i class="fa-brands fa-instagram"></i>
+                                <span class="contact-label">Instagram</span>
+                            </div>
+                            <span class="contact-value">@windy_smirnov</span>
+                        </div>
+                        <div class="contact-arrow">→</div>
+                    </a>
+
+                    <a href="https://www.avito.ru/user/ee66346cd798076396f275e8b1aca499/profile" target="_blank" class="contact-link">
+                        <div class="contact-info">
+                            <div class="label-wrapper">
+                                <i class="fa-solid fa-shop"></i>
+                                <span class="contact-label">Авито</span>
+                            </div>
+                            <span class="contact-value">Профиль на Avito</span>
+                        </div>
+                        <div class="contact-arrow">→</div>
+                    </a>
+                </div>
+
+                <div class="contacts-footer">
+                    <p>Обычно я на связи и отвечаю быстро. Напишите в любую удобную соцсеть, загляните на Авито или просто наберите меня по телефону — обсудим <strong>формат, свободные даты и бюджет</strong>.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+</body>
+</html>

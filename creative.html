@@ -1,0 +1,301 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Творческая съёмка | SKIF</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #0d0d0d;
+            color: #ffffff;
+            min-height: 100vh;
+            padding: 40px 20px;
+            letter-spacing: -0.01em;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        /* Меню */
+        .nav-container {
+            background: #141414;
+            padding: 20px 25px;
+            border-radius: 16px;
+            border: 1px solid #262626;
+            width: 100%;
+        }
+
+        .main-nav {
+            display: flex;
+            flex-direction: row;
+            gap: 30px;
+        }
+
+        .nav-item {
+            color: #b3b3b3;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 600;
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(-20px);
+            animation: slideDownMenu 0.6s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+            transition: color 0.3s ease;
+        }
+
+        .nav-item:nth-child(1) { animation-delay: 0.1s; }
+        .nav-item:nth-child(2) { animation-delay: 0.2s; }
+        .nav-item:nth-child(3) { animation-delay: 0.3s; }
+        .nav-item:nth-child(4) { animation-delay: 0.4s; }
+
+        .nav-item:hover {
+            color: #00ffe6;
+        }
+
+        .nav-price {
+            transition: color 0.3s ease, text-shadow 0.3s ease;
+        }
+        .nav-price:hover {
+            color: #00ffe6;
+            text-shadow: 0 0 8px rgba(0, 255, 230, 0.6), 0 0 15px rgba(0, 255, 230, 0.4);
+        }
+
+        @keyframes slideDownMenu {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Заголовок */
+        .gallery-title {
+            font-size: 38px;
+            font-weight: 800;
+            color: #ffffff;
+            line-height: 1.2;
+            padding-left: 5px;
+        }
+
+        /* Арт-сетка в 3 колонки */
+        .photo-wall {
+            column-count: 3;
+            column-gap: 20px;
+            width: 100%;
+            margin-top: 10px;
+            padding-bottom: 50px;
+        }
+
+        .photo-item {
+            break-inside: avoid;
+            display: block;
+            margin-bottom: 20px;
+            background: #141414;
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .photo-item:hover {
+            transform: scale(1.02);
+        }
+
+        .photo-item img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Поп-ап */
+        .fullscreen-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(5, 5, 5, 0.96);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .fullscreen-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+.fullscreen-overlay img {
+            max-width: 95%;
+            max-height: 95%;
+            object-fit: contain;
+            border-radius: 4px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.9);
+            transform: scale(0.95);
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .fullscreen-overlay.active img {
+            transform: scale(1);
+        }
+
+        /* Кнопка Наверх */
+        .scroll-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background-color: #141414;
+            border: 1px solid #262626;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease, border-color 0.3s ease;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .scroll-to-top.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-to-top:hover {
+            transform: translateY(-5px);
+            border-color: #00ffe6;
+        }
+
+        .scroll-to-top::after {
+            content: '';
+            width: 10px;
+            height: 10px;
+            border-top: 2px solid #ffffff;
+            border-left: 2px solid #ffffff;
+            transform: rotate(45deg);
+            margin-top: 4px;
+            transition: border-color 0.3s ease;
+        }
+
+        .scroll-to-top:hover::after {
+            border-color: #00ffe6;
+        }
+
+        /* Адаптив */
+        @media (max-width: 992px) {
+            .photo-wall { column-count: 2; }
+            .gallery-title { font-size: 32px; }
+        }
+
+        @media (max-width: 600px) {
+            .main-nav { gap: 20px; }
+            .photo-wall { column-count: 1; }
+            .gallery-title { font-size: 26px; }
+            .scroll-to-top {
+                bottom: 20px;
+                right: 20px;
+                width: 45px;
+                height: 45px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header class="nav-container">
+            <nav class="main-nav">
+                <a href="index.html" class="nav-item">Главная</a>
+                <a href="price.html" class="nav-item nav-price">Прайс</a>
+                <a href="reviews.html" class="nav-item">Отзывы</a>
+                <a href="contacts.html" class="nav-item">Контакты</a>
+            </nav>
+        </header>
+
+        <h1 class="gallery-title">Творческие съёмки</h1>
+
+        <main class="photo-wall" id="gallery"></main>
+    </div>
+
+    <div class="fullscreen-overlay" id="overlay">
+        <img src="" alt="Полный экран" id="fullscreen-img">
+    </div>
+
+    <div class="scroll-to-top" id="scrollTopBtn"></div>
+
+    <script>
+        const gallery = document.getElementById('gallery');
+        
+        // Сколько у тебя творческих кадров
+        const totalPhotos = 149; 
+
+        for (let i = 1; i <= totalPhotos; i++) {
+            const photoItem = document.createElement('div');
+            photoItem.classList.add('photo-item');
+            
+            // Путь к творческим фоткам: images/creative/
+            photoItem.innerHTML = '<img src="images/creative/photo (' + i + ').jpg" alt="Творческое фото">';
+            
+            gallery.appendChild(photoItem);
+        } 
+
+        // --- ПОП-АП ---
+        const overlay = document.getElementById('overlay');
+        const fullscreenImg = document.getElementById('fullscreen-img');
+        
+        gallery.addEventListener('click', (e) => {
+            const clickedImg = e.target.closest('.photo-item img');
+            if (clickedImg) {
+                fullscreenImg.src = clickedImg.src;
+                overlay.classList.add('active');
+            }
+        });
+overlay.addEventListener('click', () => {
+            overlay.classList.remove('active');
+            setTimeout(() => { fullscreenImg.src = ''; }, 300);
+        });
+
+        // --- КНОПКА НАВЕРХ ---
+        const scrollTopBtn = document.getElementById('scrollTopBtn');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                scrollTopBtn.classList.add('active');
+            } else {
+                scrollTopBtn.classList.remove('active');
+            }
+        });
+
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    </script>
+
+</body>
+</html>
